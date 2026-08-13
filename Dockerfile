@@ -8,6 +8,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY . .
 
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 8000
 EXPOSE 7860
 
-CMD ["python", "-m", "app.gradio_app"]
+CMD ["python", "run.py"]
