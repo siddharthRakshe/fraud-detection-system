@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.git/
+.DS_Store
+.env
+data/metrics.json

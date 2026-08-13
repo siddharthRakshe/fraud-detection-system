@@ -1,0 +1,19 @@
+services:
+
+  backend:
+    build: .
+    container_name: fraud-backend
+    command: uvicorn api.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: .
+    container_name: fraud-frontend
+    command: python -m app.gradio_app
+    ports:
+      - "7860:7860"
+    environment:
+      API_URL: http://backend:8000/predict
+    depends_on:
+      - backend
